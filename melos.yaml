@@ -1,0 +1,31 @@
+# WPM uses 2.9.0 in global install
+name: flutter_clepp
+
+ide:
+  intellij:
+    enabled: false
+
+packages:
+  - .
+
+scripts:
+
+  build:
+    run: dart run build_runner build --delete-conflicting-outputs
+    exec:
+      concurrency: 1
+      orderDependents: true
+    packageFilters:
+      dependsOn: build_runner
+
+command:
+  version:
+    # Generate commit links in package changelogs.
+    linkToCommits: false
+    # Only allow versioning to happen on main branch.
+    branch: master
+    # Additionally build a changelog at the root of the workspace.
+    workspaceChangelog: true
+  # activate new bootstrapping mechanism
+  bootstrap:
+    usePubspecOverrides: true
